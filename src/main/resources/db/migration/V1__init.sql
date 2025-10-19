@@ -1,0 +1,1 @@
+-- Placeholder migration (keeps Flyway versioning consistent)

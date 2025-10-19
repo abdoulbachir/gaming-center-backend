@@ -1,0 +1,31 @@
+spring:
+  profiles:
+    active: dev
+
+  datasource:
+    # Dev uses file-based H2 so you don't need Postgres yet
+    url: jdbc:h2:file:./.local-h2/gcm_dev;MODE=PostgreSQL;DATABASE_TO_UPPER=false;AUTO_SERVER=TRUE
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: true
+    properties:
+      hibernate.format_sql: true
+
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+logging:
+  level:
+    org.springframework.security: DEBUG

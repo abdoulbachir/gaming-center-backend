@@ -1,0 +1,34 @@
+spring:
+  application:
+    name: gaming-center-backend
+  jackson:
+    property-naming-strategy: SNAKE_CASE
+    serialization:
+      WRITE_DATES_AS_TIMESTAMPS: false
+  security:
+    user:
+      name: admin
+      password: 12345
+
+
+server:
+  port: 8080
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: []   # dev profile will open specific endpoints
+
+logging:
+  level:
+    org.springframework.security: TRACE
+  pattern:
+    console: "%green(%d{HH:mm:ss.SSS}) %blue(%-5level) %red([%thread]) %yellow(%logger{15}) - %msg%n"
+
+info:
+  app:
+    name: ${spring.application.name}
+    description: Gaming Center – Backend API
+    owner: Abdoul Bachir Zabeirou Oumarou
+    contact: zabdoulbachir@gmail.com
