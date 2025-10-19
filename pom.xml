@@ -187,6 +187,7 @@
                 </executions>
                 <configuration>
                     <!-- Put short + full commit id, branch, tags, build user, etc. -->
+                    <generateGitPropertiesFile>true</generateGitPropertiesFile>
                     <includeOnlyProperties>
                         <includeOnlyProperty>^git.branch$</includeOnlyProperty>
                         <includeOnlyProperty>^git.commit.id.abbrev$</includeOnlyProperty>
