@@ -1,7 +1,4 @@
 spring:
-  profiles:
-    active: dev
-
   datasource:
     # Dev uses file-based H2 so you don't need Postgres yet
     url: jdbc:h2:file:./.local-h2/gcm_dev;MODE=PostgreSQL;DATABASE_TO_UPPER=false;AUTO_SERVER=TRUE
@@ -25,7 +22,17 @@ management:
     web:
       exposure:
         include: health,info
+  info:
+    git:
+      mode: full
 
 logging:
   level:
     org.springframework.security: DEBUG
+
+info:
+  app:
+    name: ${spring.application.name}
+    description: Gaming Center – Backend API
+    owner: Abdoul Bachir Zabeirou Oumarou
+    contact: zabdoulbachir@gmail.com
